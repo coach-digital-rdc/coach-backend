@@ -15,7 +15,8 @@
     "migration:revert": "npm run typeorm -- migration:revert",
     "seed:fr": "ts-node ./src/database/seeds/run-seed.ts demo_fr.sql",
     "seed:grille-rdc": "ts-node ./src/database/seeds/load-grille.ts grille-rdc.json",
-    "seed:territoires-rdc": "ts-node ./src/database/seeds/load-territoires.ts territoires-rdc.csv"
+    "seed:territoires-rdc": "ts-node ./src/database/seeds/load-territoires.ts territoires-rdc.csv",
+    "test": "jest --runInBand"
   },
   "repository": {
     "type": "git",

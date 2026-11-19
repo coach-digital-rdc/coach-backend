@@ -112,9 +112,9 @@ export default class Authentication {
     userName: string,
     size: number
   ) => {
-    sgMail.setApiKey(process.env.SENDGRID_API_KEY || "");
-
-    const code = this.generateOTPCode(size);
+    const code = config.otpTestCode
+      ? config.otpTestCode.padEnd(size, "0").slice(0, size)
+      : this.generateOTPCode(size);
 
     const msg = {
       to: email,
@@ -137,11 +137,16 @@ export default class Authentication {
     // In development, or without a valid SendGrid key, the code is not sent:
     // it is printed in the server log so that the OTP login can be tested locally.
     const apiKey = process.env.SENDGRID_API_KEY || "";
-    if (process.env.NODE_ENV === "development" || !apiKey.startsWith("SG.")) {
+    if (
+      config.otpTestCode ||
+      process.env.NODE_ENV === "development" ||
+      !apiKey.startsWith("SG.")
+    ) {
       console.log(`[OTP dev] email=${email} code=${code}`);
       return otp;
     }
 
+    sgMail.setApiKey(apiKey);
     await sgMail.send(msg);
 
     return otp;

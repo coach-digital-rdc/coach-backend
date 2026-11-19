@@ -16,6 +16,11 @@ const config = {
 
   secret: process.env.JWT_SECRET || "",
 
+  // Fixed login code of the automated tests (B27), only when NODE_ENV is "test": the
+  // end-to-end runs cannot read an e-mail. Never set in production.
+  otpTestCode:
+    process.env.NODE_ENV === "test" ? process.env.OTP_TEST_CODE || "" : "",
+
   // Versions of the mobile application checked at start-up (B28)
   app: {
     latestVersion: process.env.APP_LATEST_VERSION || "",
