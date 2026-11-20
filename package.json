@@ -16,7 +16,8 @@
     "seed:fr": "ts-node ./src/database/seeds/run-seed.ts demo_fr.sql",
     "seed:grille-rdc": "ts-node ./src/database/seeds/load-grille.ts grille-rdc.json",
     "seed:territoires-rdc": "ts-node ./src/database/seeds/load-territoires.ts territoires-rdc.csv",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "e2e:server": "E2E=1 TEST_DB_DATABASE=coaching_e2e ts-node --project tsconfig.test.json tests/e2e-server.ts"
   },
   "repository": {
     "type": "git",

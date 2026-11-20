@@ -6,7 +6,7 @@ import "./env";
 // of the PDP rules, as on a new server
 export default async () => {
   const database = process.env.DB_DATABASE as string;
-  if (!/test/.test(database)) {
+  if (!/test|e2e/.test(database)) {
     throw new Error(`The tests only run on a test database, not on "${database}"`);
   }
 

@@ -5,3 +5,6 @@ package-lock.json
 build
 
 .env
+
+# Fixtures of the end-to-end runs
+.e2e
