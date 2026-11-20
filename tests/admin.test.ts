@@ -50,6 +50,15 @@ describe("Administration après synchronisation", () => {
       expect(other.body.totals.sessions).toBe(0);
     });
 
+    it("compte une séance de l'heure qui vient de passer dans la période en cours", async () => {
+      const end = new Date().toISOString();
+      const start = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const response = await as(world.admin.email).get(
+        `/api/dashboard/rdc?regionId=${world.provinceA.id}&startDate=${start}&endDate=${end}`
+      );
+      expect(response.body.totals.sessions).toBe(1);
+    });
+
     it("filtre par période", async () => {
       const response = await as(world.admin.email).get(
         `/api/dashboard/rdc?regionId=${world.provinceA.id}&startDate=2020-01-01T00:00:00Z&endDate=2020-12-31T00:00:00Z`

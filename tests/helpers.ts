@@ -136,7 +136,7 @@ export const observationMadeOffline = async (world: World) => {
     .findOneOrFail({ where: { status: "PUBLISHED", deleted_at: IsNull() } });
 
   const now = new Date();
-  const start = new Date(now.getTime() - 60 * 60 * 1000);
+  const start = new Date(now.getTime() - 30 * 60 * 1000);
   const ids = {
     teacher: randomUUID(),
     session: randomUUID(),
