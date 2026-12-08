@@ -7,10 +7,16 @@ import { Server } from "http";
 const { port } = config;
 
 const CoachServer = {
-  start: (): { app: Application; server: Server } => {
+  // Application with its routes, without listening: used by start() and by the tests
+  createApp: (): Application => {
     const app: Application = express();
     CoachServer.config(app);
     Routes.setupRoutes(app);
+    return app;
+  },
+
+  start: (): { app: Application; server: Server } => {
+    const app = CoachServer.createApp();
 
     const server = app.listen(port, () =>
       console.log(`Listening on port ${port}...`)

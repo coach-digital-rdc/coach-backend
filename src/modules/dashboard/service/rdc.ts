@@ -10,6 +10,14 @@ export type DashboardFilters = {
   endDate?: string;
 };
 
+// The dates are saved in the local time of the server (timestamp without time zone): the
+// bounds are given as dates, so that the driver writes them in the same local time. Given as
+// ISO strings, they would be read in UTC and miss the last hours of the period.
+const periodOf = (filters: DashboardFilters) => [
+  new Date(filters.startDate as string),
+  new Date(filters.endDate as string),
+];
+
 // Sessions kept by the filters, as a common table expression; $n placeholders follow params
 const sessionsCte = (filters: DashboardFilters, params: unknown[]) => {
   const where = ["ses.deleted_at IS NULL"];
@@ -18,7 +26,7 @@ const sessionsCte = (filters: DashboardFilters, params: unknown[]) => {
     where.push(`sc.region_id = ANY($${params.length})`);
   }
   if (filters.startDate && filters.endDate) {
-    params.push(filters.startDate, filters.endDate);
+    params.push(...periodOf(filters));
     where.push(
       `ses.created_at BETWEEN $${params.length - 1} AND $${params.length}`
     );
@@ -258,7 +266,7 @@ export class RdcDashboardService {
       where.push(`sc.region_id = ANY($${params.length})`);
     }
     if (filters.startDate && filters.endDate) {
-      params.push(filters.startDate, filters.endDate);
+      params.push(...periodOf(filters));
       where.push(
         `t.created_at BETWEEN $${params.length - 1} AND $${params.length}`
       );

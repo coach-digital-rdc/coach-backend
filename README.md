@@ -20,6 +20,12 @@ Server of Coach Digital for the classroom observation tool of the DRC (PAAF / SE
   - API: `http://localhost:3000/api/`
   - Swagger: `http://localhost:3000/api/docs`
 
+## Tests
+
+  - Run `npm test`: integration tests of the API (login, offline observation then synchronisation, dashboard, sessions, observers, checklist, PDP rules, region limits)
+  - They use a database of their own, `coaching_test` (or `TEST_DB_DATABASE`), dropped and rebuilt by the migrations and the DRC grid at each run, with the PostgreSQL connection of `.env`
+  - In test mode only (`NODE_ENV=test`), the login code is the fixed `OTP_TEST_CODE`, so that the automated runs need no e-mail; it is ignored in every other mode
+
 ## Setup prod with docker
 
   - Copy .env.example to .env
