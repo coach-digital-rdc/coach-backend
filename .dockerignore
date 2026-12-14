@@ -1,0 +1,12 @@
+# Only package.json, yarn.lock, tsconfig.json and src are needed by the image
+node_modules
+build
+.env
+.env.*
+.e2e
+.git
+.github
+coverage
+database
+tests
+*.log

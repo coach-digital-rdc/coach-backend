@@ -6,7 +6,7 @@ import UnauthorizedException from "../../helpers/errors/unauthorized-exception";
 import { User } from "../../user/entity/user.entity";
 import dataSource from "../../../database/config/ormconfig";
 import { LogsService } from "../../logs/service";
-import sgMail from "@sendgrid/mail";
+import { sendMail } from "../../helpers/mailer";
 import { OTP_EMAIL } from "./template-email";
 import { Otp } from "../entity/otp.entity";
 import { MoreThan } from "typeorm";
@@ -118,7 +118,6 @@ export default class Authentication {
 
     const msg = {
       to: email,
-      from: process.env.MAIL_FROM || "noreply@quanti.ca",
       subject: `${process.env.APP_NAME} - code à usage unique`,
       text: OTP_EMAIL.replace("#{code}", code)
         .replace("#{userName}", userName)
@@ -134,20 +133,16 @@ export default class Authentication {
       created_at: new Date().getTime(),
     });
 
-    // In development, or without a valid SendGrid key, the code is not sent:
-    // it is printed in the server log so that the OTP login can be tested locally.
-    const apiKey = process.env.SENDGRID_API_KEY || "";
+    // With the code of the automated tests, in development, or without a mail transport
+    // (SMTP or SendGrid), the code is not sent: it is printed in the server log so that the
+    // OTP login can be tested locally.
     if (
       config.otpTestCode ||
       process.env.NODE_ENV === "development" ||
-      !apiKey.startsWith("SG.")
+      !(await sendMail(msg))
     ) {
       console.log(`[OTP dev] email=${email} code=${code}`);
-      return otp;
     }
-
-    sgMail.setApiKey(apiKey);
-    await sgMail.send(msg);
 
     return otp;
   };

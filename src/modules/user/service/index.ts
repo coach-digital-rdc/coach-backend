@@ -1,7 +1,7 @@
 import { In } from "typeorm";
 import dataSource from "../../../database/config/ormconfig";
 import { User } from "../entity";
-import sgMail from "@sendgrid/mail";
+import { sendMail } from "../../helpers/mailer";
 import { WELCOME_ADMIN } from "./template-email";
 
 export class UserService {
@@ -78,11 +78,8 @@ export class UserService {
 
   private static sendAdminWelcome = async (user: User) => {
     try {
-      sgMail.setApiKey(process.env.SENDGRID_API_KEY || "");
-
       const msg = {
-        to: user.email,
-        from: process.env.MAIL_FROM || "noreply@quanti.ca",
+        to: user.email as string,
         subject: `${process.env.APP_NAME} - bienvenue`,
         text: WELCOME_ADMIN.replace("#{userName}", user?.name || "")
           .replace("#{appName}", process.env.APP_NAME || "Coach Digital")
@@ -94,7 +91,7 @@ export class UserService {
           ),
       };
 
-      await sgMail.send(msg);
+      await sendMail(msg);
     } catch (err) {
       console.log(err);
     }
